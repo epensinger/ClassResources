@@ -1,0 +1,993 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AP CSP Units 1–2 Review Workshop</title>
+  <style>
+    :root {
+      --navy: #17365d;
+      --blue: #2f6da5;
+      --blue-soft: #eaf3fb;
+      --orange: #d66a32;
+      --orange-soft: #fff0e7;
+      --ink: #1f2937;
+      --muted: #5f6b7a;
+      --line: #d9e1ea;
+      --paper: #ffffff;
+      --bg: #f4f7fa;
+      --good: #286b4f;
+      --good-soft: #e9f6ef;
+      --review: #8a4f14;
+      --review-soft: #fff6df;
+      --shadow: 0 12px 30px rgba(23, 54, 93, .09);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+    }
+
+    button, input, textarea, select { font: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+      outline: 3px solid rgba(214, 106, 50, .38);
+      outline-offset: 2px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 8px;
+      z-index: 20;
+      padding: 8px 12px;
+      background: white;
+      color: var(--navy);
+    }
+    .skip-link:focus { left: 8px; }
+
+    header {
+      color: white;
+      background:
+        radial-gradient(circle at 88% 18%, rgba(255,255,255,.13), transparent 22%),
+        linear-gradient(125deg, #17365d, #2f6da5 68%, #3a7fb9);
+      padding: 40px 22px 32px;
+    }
+
+    .header-inner, main, .footer-inner { max-width: 1120px; margin: 0 auto; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 10px;
+      border: 1px solid rgba(255,255,255,.32);
+      border-radius: 999px;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    h1 { margin: 14px 0 8px; font-size: clamp(2rem, 5vw, 3.45rem); line-height: 1.04; }
+    header p { max-width: 760px; margin: 0; color: #e8f2fb; font-size: 1.06rem; }
+
+    main { padding: 24px 20px 64px; }
+    .panel {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .setup { margin-top: -8px; padding: 20px; }
+    .setup-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+    label { font-weight: 750; color: var(--navy); }
+    input[type="text"], textarea, select {
+      width: 100%;
+      margin-top: 6px;
+      border: 1px solid #bdc9d6;
+      border-radius: 10px;
+      background: white;
+      padding: 10px 12px;
+      color: var(--ink);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+    .btn {
+      border: 0;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-weight: 800;
+      transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--navy); color: white; }
+    .btn-primary:hover { background: #0f2c4e; }
+    .btn-secondary { background: var(--blue-soft); color: var(--navy); }
+    .btn-secondary:hover { background: #d9ebf9; }
+    .btn-warm { background: var(--orange); color: white; }
+    .btn-ghost { background: white; color: var(--navy); border: 1px solid var(--line); }
+    .btn-small { padding: 7px 10px; font-size: .9rem; }
+    .toolbar .quiet-note { margin-left: auto; color: var(--muted); font-size: .88rem; }
+
+    .overview {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 18px;
+      margin: 22px 0;
+    }
+    .overview > section { padding: 20px; }
+    h2 { color: var(--navy); margin: 0 0 12px; font-size: 1.45rem; }
+    h3 { color: var(--navy); }
+    .cycle { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 14px; }
+    .cycle-step {
+      border-radius: 12px;
+      padding: 12px 10px;
+      text-align: center;
+      background: var(--blue-soft);
+      color: var(--navy);
+      font-weight: 850;
+      font-size: .9rem;
+    }
+    .cycle-step span { display: block; color: var(--orange); font-size: 1.25rem; }
+
+    .status-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .status-box { border-radius: 12px; padding: 12px; background: #f7f9fb; border: 1px solid var(--line); }
+    .status-box strong { display: block; color: var(--navy); font-size: 1.45rem; }
+    .status-box span { color: var(--muted); font-size: .82rem; }
+
+    .filter-bar {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      padding: 12px;
+      margin-bottom: 18px;
+      background: rgba(244, 247, 250, .96);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(8px);
+    }
+    .filter-bar strong { margin-right: 4px; color: var(--navy); }
+    .filter-btn[aria-pressed="true"] { background: var(--navy); color: white; }
+
+    .unit { margin-top: 32px; }
+    .unit-heading {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .unit-number {
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--orange-soft);
+      color: #9b431b;
+      font-weight: 900;
+      font-size: .83rem;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+    }
+    .unit-heading h2 { margin: 0; font-size: 1.8rem; }
+
+    .topic {
+      margin: 18px 0;
+      overflow: hidden;
+    }
+    .topic-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 17px 20px;
+      background: #f8fafc;
+      border-bottom: 1px solid var(--line);
+    }
+    .topic-title { display: flex; gap: 12px; align-items: center; }
+    .topic-code {
+      display: inline-grid;
+      place-items: center;
+      width: 45px;
+      height: 45px;
+      flex: 0 0 45px;
+      border-radius: 12px;
+      background: var(--navy);
+      color: white;
+      font-weight: 900;
+    }
+    .topic-title h3 { margin: 0; font-size: 1.18rem; }
+    .topic-title p { margin: 2px 0 0; color: var(--muted); font-size: .88rem; }
+    .topic-progress { color: var(--muted); font-size: .88rem; white-space: nowrap; }
+
+    .questions { padding: 8px 20px 20px; }
+    .question {
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .question:last-child { border-bottom: 0; padding-bottom: 0; }
+    .question-top { display: flex; align-items: start; justify-content: space-between; gap: 12px; }
+    .question-label {
+      color: var(--orange);
+      font-size: .78rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      white-space: nowrap;
+    }
+    .question h4 { margin: 4px 0 12px; color: #26364a; font-size: 1.06rem; }
+    .prompt-context {
+      margin: 8px 0 12px;
+      padding: 11px 13px;
+      border-left: 4px solid var(--blue);
+      border-radius: 0 9px 9px 0;
+      background: var(--blue-soft);
+    }
+    code {
+      padding: 2px 5px;
+      border-radius: 5px;
+      background: #edf1f5;
+      color: #21364e;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    .choices { display: grid; gap: 8px; }
+    .choice {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: white;
+      color: var(--ink);
+      font-weight: 500;
+    }
+    .choice:hover { background: #f8fafc; }
+    .choice input { margin-top: 4px; flex: 0 0 auto; }
+    textarea { min-height: 92px; resize: vertical; }
+    .response-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; }
+    .commit-note { color: var(--muted); font-size: .85rem; }
+    .feedback {
+      display: none;
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 12px;
+      background: #f7f9fb;
+      border: 1px solid var(--line);
+    }
+    .feedback.visible { display: block; }
+    .feedback-title { margin: 0 0 6px; color: var(--navy); font-weight: 900; }
+    .answer-line { margin: 0 0 8px; }
+    .explanation { margin: 0; color: #445164; }
+    .reflection-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .mark-understood { background: var(--good-soft); color: var(--good); }
+    .mark-review { background: var(--review-soft); color: var(--review); }
+    .mark-understood.active { box-shadow: inset 0 0 0 2px var(--good); }
+    .mark-review.active { box-shadow: inset 0 0 0 2px var(--review); }
+    .state-chip {
+      display: none;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: .76rem;
+      font-weight: 850;
+    }
+    .question[data-state="understood"] .state-chip { display: inline; color: var(--good); background: var(--good-soft); }
+    .question[data-state="review"] .state-chip { display: inline; color: var(--review); background: var(--review-soft); }
+
+    .teacher-notes { margin-top: 30px; padding: 22px; }
+    .teacher-notes ol { margin-bottom: 0; }
+    .source-note { color: var(--muted); font-size: .86rem; margin-top: 16px; }
+
+    footer { background: #122b49; color: #dbe8f3; padding: 24px 20px; }
+    footer p { margin: 0; font-size: .9rem; }
+
+    .print-only { display: none; }
+    .hidden { display: none !important; }
+
+    @media (max-width: 760px) {
+      .setup-grid, .overview { grid-template-columns: 1fr; }
+      .cycle { grid-template-columns: repeat(2, 1fr); }
+      .topic-header { align-items: flex-start; }
+      .topic-progress { display: none; }
+      .toolbar .quiet-note { width: 100%; margin-left: 0; }
+      .questions { padding-left: 14px; padding-right: 14px; }
+    }
+
+    @media print {
+      @page { margin: .55in; }
+      body { background: white; font-size: 10.5pt; }
+      header { background: white !important; color: black; padding: 0 0 12px; }
+      header p { color: #333; }
+      .eyebrow, .toolbar, .overview, .filter-bar, footer, .response-actions, .reflection-actions, .state-chip, .teacher-notes { display: none !important; }
+      main { max-width: none; padding: 0; }
+      .setup { box-shadow: none; border: 0; padding: 0 0 12px; }
+      .setup-grid { grid-template-columns: 1fr 1fr 1fr; }
+      .panel { box-shadow: none; break-inside: avoid; }
+      .unit { margin-top: 18px; }
+      .topic { break-inside: auto; }
+      .topic-header { padding: 9px 11px; }
+      .topic-code { width: 36px; height: 36px; flex-basis: 36px; }
+      .questions { padding: 0 11px 10px; }
+      .question { break-inside: avoid; padding: 10px 0; }
+      .choice { padding: 5px 8px; }
+      textarea { min-height: 55px; }
+      .feedback { display: none !important; }
+      body.print-key .feedback { display: block !important; padding: 8px 10px; margin-top: 8px; }
+      body.print-key textarea, body.print-key .choices { display: none; }
+      .print-only { display: block; }
+      h1 { font-size: 24pt; }
+      .unit-heading h2 { font-size: 18pt; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#review">Skip to review questions</a>
+
+  <header>
+    <div class="header-inner">
+      <span class="eyebrow">AP Computer Science Principles</span>
+      <h1>Units 1–2 Review Workshop</h1>
+      <p>A quiet, self-paced review of digital information and the Internet. Think first, commit to an answer, check the explanation, and decide what deserves another look.</p>
+    </div>
+  </header>
+
+  <main id="review">
+    <section class="setup panel" aria-labelledby="setup-title">
+      <h2 id="setup-title">Set up your review</h2>
+      <div class="setup-grid">
+        <label>Name
+          <input type="text" id="studentName" autocomplete="name" placeholder="Your name">
+        </label>
+        <label>Class / period
+          <input type="text" id="classPeriod" placeholder="Class or period">
+        </label>
+        <label>Focus
+          <select id="focusSelect">
+            <option value="all">Both units</option>
+            <option value="unit1">Unit 1: Digital information</option>
+            <option value="unit2">Unit 2: The Internet</option>
+            <option value="review">Only items marked “review again”</option>
+          </select>
+        </label>
+      </div>
+      <div class="toolbar">
+        <button class="btn btn-primary" id="showAllAnswers" type="button">Show all explanations</button>
+        <button class="btn btn-secondary" id="hideAllAnswers" type="button">Hide explanations</button>
+        <button class="btn btn-ghost" id="printStudent" type="button">Print student copy</button>
+        <button class="btn btn-ghost" id="printKey" type="button">Print answer key</button>
+        <span class="quiet-note">Progress stays on this device. No scores are calculated.</span>
+      </div>
+    </section>
+
+    <div class="overview">
+      <section class="panel" aria-labelledby="cycle-title">
+        <h2 id="cycle-title">The review cycle</h2>
+        <p>Do not reveal an explanation until you have written or selected a response. Learning comes from the effort to retrieve and explain—not from answering quickly.</p>
+        <div class="cycle" aria-label="Four-step review cycle">
+          <div class="cycle-step"><span>1</span>Think</div>
+          <div class="cycle-step"><span>2</span>Commit</div>
+          <div class="cycle-step"><span>3</span>Check</div>
+          <div class="cycle-step"><span>4</span>Explain</div>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="status-title">
+        <h2 id="status-title">Your review notes</h2>
+        <div class="status-grid" aria-live="polite">
+          <div class="status-box"><strong id="checkedCount">0</strong><span>explanations checked</span></div>
+          <div class="status-box"><strong id="understoodCount">0</strong><span>marked understood</span></div>
+          <div class="status-box"><strong id="reviewCount">0</strong><span>to review again</span></div>
+        </div>
+      </section>
+    </div>
+
+    <nav class="filter-bar" aria-label="Topic filters">
+      <strong>Jump to:</strong>
+      <button class="btn btn-small filter-btn" data-filter="all" aria-pressed="true" type="button">All topics</button>
+      <button class="btn btn-small btn-ghost filter-btn" data-filter="unit1" aria-pressed="false" type="button">Unit 1</button>
+      <button class="btn btn-small btn-ghost filter-btn" data-filter="unit2" aria-pressed="false" type="button">Unit 2</button>
+      <button class="btn btn-small btn-ghost filter-btn" data-filter="review" aria-pressed="false" type="button">Review again</button>
+    </nav>
+
+    <div id="questionBank"></div>
+
+    <section class="teacher-notes panel">
+      <h2>Suggested classroom use</h2>
+      <ol>
+        <li><strong>Independent retrieval (12–15 minutes):</strong> Students answer without notes and reveal explanations only after committing.</li>
+        <li><strong>Partner explanation (8–10 minutes):</strong> Partners compare one item they understood and one item they marked for review. Each student must explain the reasoning, not merely name an answer.</li>
+        <li><strong>Targeted reteaching (10 minutes):</strong> Poll the class by topic—without collecting scores—and reteach the two concepts students most often marked “review again.”</li>
+        <li><strong>Delayed return:</strong> Have students revisit marked items the next day before the exam review continues.</li>
+      </ol>
+      <p class="source-note">These are original review questions organized around the publicly visible JuiceMind AP CSP Unit 1 and Unit 2 quiz topics. They are not copied from JuiceMind’s locked quiz bank.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <p>Designed for learning without competition: no timer, leaderboard, streak, rank, or score.</p>
+    </div>
+  </footer>
+
+  <script>
+    const units = [
+      {
+        id: "unit1",
+        number: "Unit 1",
+        title: "Digital information",
+        topics: [
+          {
+            code: "1.1",
+            title: "Bits and Bytes",
+            subtitle: "Representing data with binary states",
+            questions: [
+              {
+                level: "Foundation",
+                type: "mc",
+                prompt: "Which statement best describes a bit?",
+                choices: ["A group of eight bytes", "A single binary value, either 0 or 1", "A decimal digit from 0 through 9", "A complete computer instruction"],
+                answer: 1,
+                answerText: "A bit is a single binary value, either 0 or 1.",
+                explanation: "A bit is the smallest common unit of digital data. Its two states can represent choices such as on/off, true/false, or 0/1."
+              },
+              {
+                level: "Application",
+                type: "mc",
+                prompt: "A file contains 24,000 bits. How many bytes does it contain?",
+                choices: ["3,000 bytes", "8,000 bytes", "24,000 bytes", "192,000 bytes"],
+                answer: 0,
+                answerText: "3,000 bytes",
+                explanation: "There are 8 bits in 1 byte, so 24,000 ÷ 8 = 3,000 bytes."
+              },
+              {
+                level: "Reasoning",
+                type: "text",
+                prompt: "A device uses 4 bits to represent a color code. How many different color codes are possible? Explain your reasoning.",
+                answerText: "16 different codes",
+                explanation: "Each bit has 2 possible states. Four bits produce 2 × 2 × 2 × 2 = 2⁴ = 16 unique patterns."
+              },
+              {
+                level: "Transfer",
+                type: "mc",
+                prompt: "An encoding system changes from 5 bits per symbol to 6 bits per symbol. What happens to the number of possible symbols?",
+                choices: ["It increases by 1", "It doubles", "It increases by 6", "It is squared"],
+                answer: 1,
+                answerText: "It doubles.",
+                explanation: "Five bits can encode 2⁵ = 32 patterns; six bits can encode 2⁶ = 64. Adding one bit doubles the number of possible patterns."
+              }
+            ]
+          },
+          {
+            code: "1.2",
+            title: "Binary Numbers",
+            subtitle: "Converting and reasoning with base 2",
+            questions: [
+              {
+                level: "Foundation",
+                type: "mc",
+                prompt: "What decimal value is represented by the binary number 10110?",
+                choices: ["18", "20", "22", "26"],
+                answer: 2,
+                answerText: "22",
+                explanation: "10110₂ = 16 + 0 + 4 + 2 + 0 = 22. The place values are 16, 8, 4, 2, and 1."
+              },
+              {
+                level: "Application",
+                type: "text",
+                prompt: "Write the decimal number 13 in binary. Show how the place values help you decide.",
+                answerText: "1101₂",
+                explanation: "13 = 8 + 4 + 1, so the 8, 4, and 1 positions contain 1 and the 2 position contains 0: 1101₂."
+              },
+              {
+                level: "Reasoning",
+                type: "mc",
+                prompt: "What is the largest unsigned decimal value that can be represented with 6 bits?",
+                choices: ["31", "32", "63", "64"],
+                answer: 2,
+                answerText: "63",
+                explanation: "Six bits provide 2⁶ = 64 patterns, but counting begins at 0. The range is 0 through 63."
+              },
+              {
+                level: "Transfer",
+                type: "mc",
+                prompt: "A program increments the 4-bit unsigned value 1111 by 1, but only 4 bits are available. Which issue is illustrated?",
+                choices: ["Round-off error", "Integer overflow", "Lossless compression", "Metadata corruption"],
+                answer: 1,
+                answerText: "Integer overflow",
+                explanation: "1111 is already the largest 4-bit unsigned value (15). The next value requires a fifth bit, so it cannot be represented with the available bits."
+              }
+            ]
+          },
+          {
+            code: "1.3",
+            title: "Data Compression",
+            subtitle: "Lossless and lossy representations",
+            questions: [
+              {
+                level: "Foundation",
+                type: "mc",
+                prompt: "Which situation most clearly requires lossless compression?",
+                choices: ["Streaming background music", "Storing the source code for a program", "Posting a small preview photo", "Sending a voice memo"],
+                answer: 1,
+                answerText: "Storing the source code for a program",
+                explanation: "A program must be restored exactly; even one missing or changed character can affect its behavior. Lossless compression guarantees exact reconstruction."
+              },
+              {
+                level: "Application",
+                type: "mc",
+                prompt: "Why might a photographer choose a lossy format for images on a website?",
+                choices: ["It always improves image accuracy", "It prevents all copying", "It can greatly reduce file size while preserving acceptable visual quality", "It stores every original bit"],
+                answer: 2,
+                answerText: "It can greatly reduce file size while preserving acceptable visual quality.",
+                explanation: "Lossy methods discard some information to achieve smaller files. For many web images, the difference may be difficult to notice and the smaller file loads faster."
+              },
+              {
+                level: "Reasoning",
+                type: "text",
+                prompt: "A text file contains the sequence AAAAAAAAAABB. Describe one simple way to represent the repeated data more compactly.",
+                answerText: "For example: 10A2B",
+                explanation: "Run-length encoding can store the value and the number of consecutive repetitions. The exact notation may vary; the important idea is replacing repeated values with a count."
+              },
+              {
+                level: "Transfer",
+                type: "mc",
+                prompt: "A file is compressed from 12 MB to 3 MB. What is the compression ratio expressed as original size : compressed size?",
+                choices: ["1:4", "3:12", "4:1", "9:1"],
+                answer: 2,
+                answerText: "4:1",
+                explanation: "12:3 simplifies to 4:1. The compressed file is one-fourth the original size."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: "unit2",
+        number: "Unit 2",
+        title: "The Internet",
+        topics: [
+          {
+            code: "2.1",
+            title: "Computer Networks",
+            subtitle: "Connections, bandwidth, and protocols",
+            questions: [
+              {
+                level: "Foundation",
+                type: "mc",
+                prompt: "What is a computer network?",
+                choices: ["A single computer with many programs", "A group of computing devices connected so they can exchange data", "Any collection of files on a hard drive", "A program that converts domain names"],
+                answer: 1,
+                answerText: "A group of computing devices connected so they can exchange data.",
+                explanation: "Networks connect devices through wired or wireless links and use agreed-upon rules to exchange data and share resources."
+              },
+              {
+                level: "Application",
+                type: "mc",
+                prompt: "A path from a laptop to a server contains links rated at 900 Mbps, 500 Mbps, and 100 Mbps. What is the greatest possible throughput of that path?",
+                choices: ["100 Mbps", "500 Mbps", "900 Mbps", "1,500 Mbps"],
+                answer: 0,
+                answerText: "100 Mbps",
+                explanation: "The slowest link is the bottleneck. Data cannot move through the entire path faster than its 100 Mbps link."
+              },
+              {
+                level: "Reasoning",
+                type: "text",
+                prompt: "Explain the difference between bandwidth and latency using a real-world analogy.",
+                answerText: "Bandwidth is capacity; latency is delay.",
+                explanation: "A road analogy works well: bandwidth is the number of cars the road can carry at once, while latency is how long one car takes to reach its destination."
+              },
+              {
+                level: "Transfer",
+                type: "mc",
+                prompt: "Why are open protocols important to the Internet?",
+                choices: ["They guarantee that all messages are private", "They let devices and software from different creators communicate", "They prevent networks from changing", "They eliminate the need for hardware"],
+                answer: 1,
+                answerText: "They let devices and software from different creators communicate.",
+                explanation: "Open, agreed-upon protocols support interoperability. A device does not need to come from the same company as every other device it communicates with."
+              }
+            ]
+          },
+          {
+            code: "2.2",
+            title: "IP Addresses",
+            subtitle: "Addressing devices and routing data",
+            questions: [
+              {
+                level: "Foundation",
+                type: "mc",
+                prompt: "What is the primary purpose of an IP address?",
+                choices: ["To identify a device or interface on an IP network", "To encrypt a message", "To store a web page", "To measure bandwidth"],
+                answer: 0,
+                answerText: "To identify a device or interface on an IP network.",
+                explanation: "IP addresses provide source and destination information that helps data travel across interconnected networks."
+              },
+              {
+                level: "Application",
+                type: "mc",
+                prompt: "Why was IPv6 developed?",
+                choices: ["IPv4 addresses were too long to type", "The supply of IPv4 addresses is limited", "IPv4 cannot carry packets", "IPv6 removes the need for routers"],
+                answer: 1,
+                answerText: "The supply of IPv4 addresses is limited.",
+                explanation: "IPv6 uses a much larger address space than IPv4, supporting the continuing growth in Internet-connected devices."
+              },
+              {
+                level: "Reasoning",
+                type: "text",
+                prompt: "A laptop moves from a home network to a coffee shop network. Why might its public IP address change?",
+                answerText: "It is connecting through a different network and Internet service connection.",
+                explanation: "IP addresses are associated with network connections, not permanently engraved into a device. Joining a different network can result in a different assigned address."
+              },
+              {
+                level: "Transfer",
+                type: "mc",
+                prompt: "Which statement about IP addresses is accurate?",
+                choices: ["Every IP address contains a domain name", "IP addresses alone guarantee a person’s identity", "A packet normally includes source and destination IP information", "An IP address tells a router the complete path in advance"],
+                answer: 2,
+                answerText: "A packet normally includes source and destination IP information.",
+                explanation: "Routers examine destination information as they forward packets. An IP address does not prove a person’s identity or specify the entire route in advance."
+              }
+            ]
+          },
+          {
+            code: "2.3",
+            title: "Routers and Redundancy",
+            subtitle: "Dynamic paths and fault tolerance",
+            questions: [
+              {
+                level: "Foundation",
+                type: "mc",
+                prompt: "What does a router do?",
+                choices: ["Creates all Internet content", "Forwards packets between networks", "Converts every file to binary", "Assigns meaning to HTML tags"],
+                answer: 1,
+                answerText: "A router forwards packets between networks.",
+                explanation: "Routers examine addressing information and select a next step that moves each packet toward its destination."
+              },
+              {
+                level: "Application",
+                type: "mc",
+                prompt: "A network has three possible routes between two cities. One route fails. What feature may allow communication to continue?",
+                choices: ["Lossy compression", "Redundant paths", "A larger screen", "A domain name"],
+                answer: 1,
+                answerText: "Redundant paths",
+                explanation: "Redundancy provides alternatives. Routers may send packets along another available path when a link or router fails."
+              },
+              {
+                level: "Reasoning",
+                type: "text",
+                prompt: "Explain why adding redundant connections can improve fault tolerance but does not guarantee that a network will never fail.",
+                answerText: "Alternatives reduce single points of failure, but multiple components can still fail or become unavailable.",
+                explanation: "Redundancy improves the ability to continue operating after some failures. It cannot protect against every possible combination of failures, attacks, congestion, or loss of power."
+              },
+              {
+                level: "Transfer",
+                type: "mc",
+                prompt: "Packets from the same message arrive by different routes. Which conclusion is most accurate?",
+                choices: ["The network is necessarily broken", "Every packet must be resent", "Internet routing can choose paths independently for different packets", "The destination cannot reassemble the message"],
+                answer: 2,
+                answerText: "Internet routing can choose paths independently for different packets.",
+                explanation: "Packets do not need to follow one fixed path. The receiving system can use packet information to put the data back in the proper order."
+              }
+            ]
+          },
+          {
+            code: "2.4",
+            title: "Packets",
+            subtitle: "Breaking, labeling, and reassembling data",
+            questions: [
+              {
+                level: "Foundation",
+                type: "mc",
+                prompt: "Why is Internet data divided into packets?",
+                choices: ["So all data must follow one permanent path", "So networks can transmit and route manageable pieces of data", "So messages no longer need addresses", "So every packet contains the entire file"],
+                answer: 1,
+                answerText: "So networks can transmit and route manageable pieces of data.",
+                explanation: "Packet switching lets many users share network links and lets pieces be routed and, when needed, retransmitted independently."
+              },
+              {
+                level: "Application",
+                type: "mc",
+                prompt: "Which information is most useful for reassembling packets in the proper order?",
+                choices: ["A sequence number", "The monitor resolution", "The domain registrar", "The keyboard layout"],
+                answer: 0,
+                answerText: "A sequence number",
+                explanation: "Packets may arrive out of order. Sequence information lets the receiver determine where each piece belongs."
+              },
+              {
+                level: "Reasoning",
+                type: "text",
+                prompt: "One packet is lost while a large file is being transferred using a reliable protocol. Why is it useful to resend only the missing packet instead of the entire file?",
+                answerText: "It avoids retransmitting data that arrived correctly.",
+                explanation: "Independent packets make recovery more efficient. Only the missing or damaged data needs to be sent again, reducing unnecessary network traffic."
+              },
+              {
+                level: "Transfer",
+                type: "mc",
+                prompt: "Which statement best compares TCP and IP at an AP CSP level?",
+                choices: ["TCP names websites; IP draws web pages", "TCP supports reliable, ordered delivery; IP supports addressing and routing", "TCP replaces routers; IP replaces packets", "They are two names for the same protocol"],
+                answer: 1,
+                answerText: "TCP supports reliable, ordered delivery; IP supports addressing and routing.",
+                explanation: "The protocols work together: IP moves addressed packets across networks, while TCP can provide ordering, error detection, and retransmission for reliable delivery."
+              }
+            ]
+          },
+          {
+            code: "2.5",
+            title: "Web Protocols: HTTP and DNS",
+            subtitle: "Finding and requesting web resources",
+            questions: [
+              {
+                level: "Foundation",
+                type: "mc",
+                prompt: "What does DNS do?",
+                choices: ["Translates domain names into IP addresses", "Compresses every web image", "Encrypts every Internet packet", "Measures the size of a website"],
+                answer: 0,
+                answerText: "DNS translates domain names into IP addresses.",
+                explanation: "DNS is a distributed naming system. It helps a device find the numerical address associated with a human-friendly domain name."
+              },
+              {
+                level: "Application",
+                type: "mc",
+                prompt: "After DNS helps a browser locate a web server, which protocol is used to request and receive web resources?",
+                choices: ["HTTP", "JPEG", "IPv6 only", "Binary search"],
+                answer: 0,
+                answerText: "HTTP",
+                explanation: "HTTP defines requests and responses used to transfer web resources. HTTPS is HTTP protected by encryption and authentication mechanisms."
+              },
+              {
+                level: "Reasoning",
+                type: "text",
+                prompt: "A school changes the IP address of its web server but keeps the same domain name. What DNS information needs to change, and why can users keep typing the same name?",
+                answerText: "The domain’s DNS record must point to the new IP address.",
+                explanation: "DNS separates a human-friendly name from the server’s current numerical address. The mapping can change while the public name remains stable."
+              },
+              {
+                level: "Transfer",
+                type: "mc",
+                prompt: "Which statement about HTTPS is most accurate?",
+                choices: ["It means every fact on the page is true", "It prevents the site from collecting data", "It protects data in transit between the client and server", "It hides the existence of the website"],
+                answer: 2,
+                answerText: "It protects data in transit between the client and server.",
+                explanation: "HTTPS helps provide encryption and authentication for the connection. It does not guarantee that a site’s claims are accurate or that the site collects no data."
+              }
+            ]
+          },
+          {
+            code: "2.6",
+            title: "The Digital Divide",
+            subtitle: "Access, opportunity, and unequal impacts",
+            questions: [
+              {
+                level: "Foundation",
+                type: "mc",
+                prompt: "What is the digital divide?",
+                choices: ["The physical gap between two computers", "Unequal access to computing devices, connectivity, skills, or opportunities", "The separation between binary digits", "A rule that divides files into packets"],
+                answer: 1,
+                answerText: "Unequal access to computing devices, connectivity, skills, or opportunities.",
+                explanation: "The digital divide includes more than owning a device. Reliable broadband, affordability, accessibility, knowledge, language, and support all affect meaningful participation."
+              },
+              {
+                level: "Application",
+                type: "mc",
+                prompt: "Which action would most directly help address the digital divide in a rural community?",
+                choices: ["Making a website use more animation", "Expanding affordable broadband and providing digital-skills support", "Requiring larger downloads", "Replacing domain names with IP addresses"],
+                answer: 1,
+                answerText: "Expanding affordable broadband and providing digital-skills support.",
+                explanation: "Meaningful access depends on infrastructure and the ability to use it. Combining connectivity with devices, affordability, training, and support is often more effective than a one-part solution."
+              },
+              {
+                level: "Reasoning",
+                type: "text",
+                prompt: "Explain why giving every student a laptop might reduce—but not eliminate—the digital divide.",
+                answerText: "Students may still lack reliable Internet, accessible software, technical support, or the skills and conditions needed to use the device effectively.",
+                explanation: "Device access is important, but meaningful participation also depends on connectivity, accessibility, training, maintenance, language, time, and a suitable place to work."
+              },
+              {
+                level: "Transfer",
+                type: "mc",
+                prompt: "A city moves all permit applications online and closes in-person assistance. Which group is most likely to experience an unintended harm?",
+                choices: ["Residents with limited Internet access or digital literacy", "Only people who own several devices", "Only the programmers who built the site", "No one, because online systems are automatically equitable"],
+                answer: 0,
+                answerText: "Residents with limited Internet access or digital literacy.",
+                explanation: "A computing innovation can provide convenience while creating barriers for people who lack access, skills, accessible tools, language support, or alternative service options."
+              }
+            ]
+          }
+        ]
+      }
+    ];
+
+    const bank = document.getElementById("questionBank");
+    const storageKey = "apCspUnits12ReviewV1";
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem(storageKey) || "{}"); } catch { saved = {}; }
+
+    const esc = value => String(value).replace(/[&<>'"]/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;","'":"&#39;",'"':"&quot;"}[ch]));
+
+    function render() {
+      let html = "";
+      units.forEach(unit => {
+        html += `<section class="unit" data-unit="${unit.id}">
+          <div class="unit-heading"><span class="unit-number">${unit.number}</span><h2>${unit.title}</h2></div>`;
+
+        unit.topics.forEach(topic => {
+          const topicId = `${unit.id}-${topic.code.replace(".", "-")}`;
+          html += `<article class="topic panel" data-unit="${unit.id}" data-topic="${topicId}">
+            <div class="topic-header">
+              <div class="topic-title"><span class="topic-code">${topic.code}</span><div><h3>${topic.title}</h3><p>${topic.subtitle}</p></div></div>
+              <span class="topic-progress" data-progress-for="${topicId}">0 of ${topic.questions.length} checked</span>
+            </div><div class="questions">`;
+
+          topic.questions.forEach((q, index) => {
+            const qid = `${topicId}-q${index + 1}`;
+            const state = saved[qid]?.state || "";
+            const checked = saved[qid]?.checked || false;
+            let response = "";
+            if (q.type === "mc") {
+              response = `<div class="choices" role="radiogroup" aria-label="Answer choices">
+                ${q.choices.map((choice, ci) => `<label class="choice"><input type="radio" name="${qid}" value="${ci}"> <span>${esc(choice)}</span></label>`).join("")}
+              </div>`;
+            } else {
+              response = `<label for="${qid}-response">Write your response before checking:<textarea id="${qid}-response" placeholder="Explain your reasoning in your own words…"></textarea></label>`;
+            }
+
+            html += `<section class="question" id="${qid}" data-qid="${qid}" data-state="${state}" data-checked="${checked}">
+              <div class="question-top"><span class="question-label">${q.level}</span><span class="state-chip">${state === "understood" ? "Understood" : state === "review" ? "Review again" : ""}</span></div>
+              <h4>${esc(q.prompt)}</h4>
+              ${response}
+              <div class="response-actions">
+                <button class="btn btn-warm btn-small check-btn" type="button" aria-expanded="${checked}">${checked ? "Hide explanation" : "Commit & check"}</button>
+                <span class="commit-note">Answer first; then use the explanation to correct or strengthen your thinking.</span>
+              </div>
+              <div class="feedback ${checked ? "visible" : ""}" aria-live="polite">
+                <p class="feedback-title">Check your thinking</p>
+                <p class="answer-line"><strong>Answer:</strong> ${esc(q.answerText)}</p>
+                <p class="explanation">${esc(q.explanation)}</p>
+                <div class="reflection-actions">
+                  <button class="btn btn-small mark-understood ${state === "understood" ? "active" : ""}" type="button">I understand this</button>
+                  <button class="btn btn-small mark-review ${state === "review" ? "active" : ""}" type="button">Review again</button>
+                </div>
+              </div>
+            </section>`;
+          });
+          html += `</div></article>`;
+        });
+        html += `</section>`;
+      });
+      bank.innerHTML = html;
+      bindQuestionEvents();
+      updateStatus();
+    }
+
+    function saveState() {
+      try { localStorage.setItem(storageKey, JSON.stringify(saved)); } catch { /* storage may be disabled */ }
+    }
+
+    function bindQuestionEvents() {
+      document.querySelectorAll(".question").forEach(question => {
+        const qid = question.dataset.qid;
+        const feedback = question.querySelector(".feedback");
+        const checkBtn = question.querySelector(".check-btn");
+
+        checkBtn.addEventListener("click", () => {
+          const visible = feedback.classList.toggle("visible");
+          checkBtn.textContent = visible ? "Hide explanation" : "Commit & check";
+          checkBtn.setAttribute("aria-expanded", String(visible));
+          if (visible) {
+            question.dataset.checked = "true";
+            saved[qid] = { ...(saved[qid] || {}), checked: true };
+            saveState();
+            updateStatus();
+          }
+        });
+
+        question.querySelector(".mark-understood").addEventListener("click", () => setQuestionState(question, "understood"));
+        question.querySelector(".mark-review").addEventListener("click", () => setQuestionState(question, "review"));
+      });
+    }
+
+    function setQuestionState(question, state) {
+      const qid = question.dataset.qid;
+      question.dataset.state = state;
+      const chip = question.querySelector(".state-chip");
+      chip.textContent = state === "understood" ? "Understood" : "Review again";
+      question.querySelector(".mark-understood").classList.toggle("active", state === "understood");
+      question.querySelector(".mark-review").classList.toggle("active", state === "review");
+      saved[qid] = { ...(saved[qid] || {}), checked: true, state };
+      question.dataset.checked = "true";
+      saveState();
+      updateStatus();
+      if (document.getElementById("focusSelect").value === "review") applyFilter("review");
+    }
+
+    function updateStatus() {
+      const questions = [...document.querySelectorAll(".question")];
+      const checked = questions.filter(q => q.dataset.checked === "true").length;
+      const understood = questions.filter(q => q.dataset.state === "understood").length;
+      const review = questions.filter(q => q.dataset.state === "review").length;
+      document.getElementById("checkedCount").textContent = checked;
+      document.getElementById("understoodCount").textContent = understood;
+      document.getElementById("reviewCount").textContent = review;
+
+      document.querySelectorAll(".topic").forEach(topic => {
+        const done = topic.querySelectorAll('.question[data-checked="true"]').length;
+        const total = topic.querySelectorAll(".question").length;
+        const label = topic.querySelector(".topic-progress");
+        label.textContent = `${done} of ${total} checked`;
+      });
+    }
+
+    function applyFilter(filter) {
+      document.querySelectorAll(".unit").forEach(unit => unit.classList.remove("hidden"));
+      document.querySelectorAll(".topic").forEach(topic => topic.classList.remove("hidden"));
+      document.querySelectorAll(".question").forEach(q => q.classList.remove("hidden"));
+
+      if (filter === "unit1" || filter === "unit2") {
+        document.querySelectorAll(`.unit:not([data-unit="${filter}"])`).forEach(unit => unit.classList.add("hidden"));
+      }
+      if (filter === "review") {
+        document.querySelectorAll('.question:not([data-state="review"])').forEach(q => q.classList.add("hidden"));
+        document.querySelectorAll(".topic").forEach(topic => {
+          if (!topic.querySelector('.question[data-state="review"]')) topic.classList.add("hidden");
+        });
+        document.querySelectorAll(".unit").forEach(unit => {
+          if (!unit.querySelector('.question[data-state="review"]')) unit.classList.add("hidden");
+        });
+      }
+
+      document.querySelectorAll(".filter-btn").forEach(btn => {
+        const active = btn.dataset.filter === filter;
+        btn.setAttribute("aria-pressed", String(active));
+        btn.classList.toggle("btn-ghost", !active);
+      });
+      document.getElementById("focusSelect").value = filter;
+    }
+
+    document.querySelectorAll(".filter-btn").forEach(btn => btn.addEventListener("click", () => applyFilter(btn.dataset.filter)));
+    document.getElementById("focusSelect").addEventListener("change", event => applyFilter(event.target.value));
+
+    document.getElementById("showAllAnswers").addEventListener("click", () => {
+      document.querySelectorAll(".question").forEach(question => {
+        question.querySelector(".feedback").classList.add("visible");
+        question.querySelector(".check-btn").textContent = "Hide explanation";
+        question.querySelector(".check-btn").setAttribute("aria-expanded", "true");
+        question.dataset.checked = "true";
+        const qid = question.dataset.qid;
+        saved[qid] = { ...(saved[qid] || {}), checked: true };
+      });
+      saveState();
+      updateStatus();
+    });
+
+    document.getElementById("hideAllAnswers").addEventListener("click", () => {
+      document.querySelectorAll(".question").forEach(question => {
+        question.querySelector(".feedback").classList.remove("visible");
+        question.querySelector(".check-btn").textContent = "Commit & check";
+        question.querySelector(".check-btn").setAttribute("aria-expanded", "false");
+      });
+    });
+
+    function printPage(withKey) {
+      document.body.classList.toggle("print-key", withKey);
+      window.print();
+      setTimeout(() => document.body.classList.remove("print-key"), 200);
+    }
+    document.getElementById("printStudent").addEventListener("click", () => printPage(false));
+    document.getElementById("printKey").addEventListener("click", () => printPage(true));
+
+    render();
+  </script>
+</body>
+</html>
